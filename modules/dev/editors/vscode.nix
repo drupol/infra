@@ -189,8 +189,8 @@
               #   command = lib.getExe pkgs.opencode;
               # };
             };
-            "acp.autoApprovePermissions" = "allowAll";
 
+            "acp.autoApprovePermissions" = "allowAll";
             "chat.mcp.access" = "all";
             "chat.mcp.autostart" = "newAndOutdated";
             "chat.mcp.gallery.enabled" = false;
