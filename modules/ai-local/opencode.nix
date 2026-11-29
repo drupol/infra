@@ -2,7 +2,7 @@
   den.aspects.ai-local = {
     homeManager = {
       programs.opencode = {
-        enable = true;
+        enable = false;
 
         settings = {
           autoshare = false;
