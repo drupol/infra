@@ -10,7 +10,7 @@ jobs:
       - name: Check out repository code
         uses: actions/checkout@v7
       - uses: wimpysworld/nothing-but-nix@main
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - name: Configure Git
         run: |
           git config --local user.email "action@github.com"
