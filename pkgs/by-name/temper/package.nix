@@ -1,15 +1,14 @@
 {
   lib,
-  rustPlatform,
   fetchFromGitHub,
-  versionCheckHook,
   nix-update-script,
+  rustPlatform,
+  versionCheckHook,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "temper-usb";
   version = "1.0.0";
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "drupol";
@@ -18,11 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-hJHP9qemu7qsAjjY8QRbq8u5bkSsk49AsTl9e9bOPW4=";
   };
 
+  __structuredAttrs = true;
   cargoHash = "sha256-W735PG0QRwMslmchns7kLXAVBgjZCMAt8rOqn7/1Lmo=";
-
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
-
   passthru.updateScript = nix-update-script { };
 
   meta = {
