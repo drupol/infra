@@ -1,6 +1,12 @@
 { inputs, ... }:
 {
   flake-file.inputs = {
+    # Remove when https://github.com/NixOS/nixpkgs/pull/598443 has landed
+    nixos-channelstatus = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:DocBrown101/org.kde.plasma.nixos.channelstatus";
+    };
+
     plasma-manager = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:nix-community/plasma-manager";
@@ -13,6 +19,16 @@
       {
         imports = [
           inputs.plasma-manager.homeManagerModules.plasma-manager
+        ];
+
+        nixpkgs.overlays = [
+          (_final: prev: {
+            nixos-channelstatus = inputs.nixos-channelstatus.packages.${prev.stdenv.hostPlatform.system}.default;
+          })
+        ];
+
+        home.packages = [
+          pkgs.nixos-channelstatus
         ];
 
         programs.plasma = {
