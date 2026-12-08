@@ -286,6 +286,14 @@
                   name = "org.kde.plasma.panelspacer";
                 }
                 {
+                  config = {
+                    expanding = false;
+                    channelVersion = "nixos-unstable";
+                  };
+
+                  name = "org.kde.plasma.nixos.channelstatus";
+                }
+                {
                   systemTray.items = {
                     hidden = [
                       "org.kde.plasma.clipboard"
