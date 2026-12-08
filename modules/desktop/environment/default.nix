@@ -1,33 +1,38 @@
 {
   den.aspects.desktop = {
     homeManager =
-      { pkgs, ... }:
+      { pkgs, config, ... }:
       {
         home = {
-          packages = with pkgs; [
-            freetube
-            kdePackages.akonadi-search
-            kdePackages.akregator
-            kdePackages.ark
-            kdePackages.filelight
-            kdePackages.isoimagewriter
-            kdePackages.kate
-            kdePackages.kcalc
-            kdePackages.kdialog
-            kdePackages.kgpg
-            kdePackages.kpipewire
-            kdePackages.krdc
-            kdePackages.krfb
-            kdePackages.ksystemlog
-            kdePackages.kweather
-            kdePackages.okular
-            kdePackages.plasma-browser-integration
-            kdePackages.sddm-kcm
-            kdePackages.spectacle
-            kdePackages.xdg-desktop-portal-kde
-            kdePackages.yakuake
-            vlc
-          ];
+          packages =
+            with pkgs;
+            let
+              gpgme_with_gnupg_25_experimental = gpgme.override { gnupg = config.programs.gpg.package; };
+            in
+            [
+              freetube
+              kdePackages.akonadi-search
+              kdePackages.akregator
+              kdePackages.ark
+              kdePackages.filelight
+              kdePackages.isoimagewriter
+              kdePackages.kate
+              kdePackages.kcalc
+              kdePackages.kdialog
+              (kdePackages.kgpg.override { gpgme = gpgme_with_gnupg_25_experimental; })
+              kdePackages.kpipewire
+              kdePackages.krdc
+              kdePackages.krfb
+              kdePackages.ksystemlog
+              kdePackages.kweather
+              kdePackages.okular
+              kdePackages.plasma-browser-integration
+              kdePackages.sddm-kcm
+              kdePackages.spectacle
+              kdePackages.xdg-desktop-portal-kde
+              kdePackages.yakuake
+              vlc
+            ];
         };
       };
 
