@@ -1,7 +1,7 @@
 {
   den.aspects.desktop = {
     homeManager =
-      { pkgs, config, ... }:
+      { config, pkgs, ... }:
       {
         home = {
           packages =

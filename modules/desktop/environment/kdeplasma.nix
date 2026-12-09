@@ -1,6 +1,8 @@
 { inputs, ... }:
 {
   flake-file.inputs = {
+    nixpkgs-master.url = "github:NixOS/nixpkgs/master";
+
     plasma-manager = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:nix-community/plasma-manager";
@@ -13,10 +15,6 @@
       {
         imports = [
           inputs.plasma-manager.homeManagerModules.plasma-manager
-        ];
-
-        home.packages = [
-          pkgs.master.nixos-channelstatus
         ];
 
         programs.plasma = {
@@ -275,8 +273,8 @@
                 }
                 {
                   config = {
-                    expanding = false;
                     channelVersion = "nixos-unstable";
+                    expanding = false;
                   };
 
                   name = "org.kde.plasma.nixos.channelstatus";
@@ -387,5 +385,21 @@
           "${pkgs.kdePackages.yakuake}/share/applications/org.kde.yakuake.desktop"
         ];
       };
+
+    nixos = { pkgs, ... }: {
+      nixpkgs = {
+        overlays = [
+          (final: _prev: {
+            master = import inputs.nixpkgs-master {
+              inherit (final) config system;
+            };
+          })
+        ];
+      };
+
+      environment.systemPackages = [
+        pkgs.master.nixos-channelstatus
+      ];
+    };
   };
 }
