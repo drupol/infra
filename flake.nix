@@ -71,10 +71,6 @@
         pkgs-by-name-for-flake-parts.follows = "pkgs-by-name-for-flake-parts";
       };
     };
-    nixos-channelstatus = {
-      url = "github:DocBrown101/org.kde.plasma.nixos.channelstatus";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     nixos-hardware = {
       url = "github:NixOS/nixos-hardware/master";
       inputs.nixpkgs.follows = "nixpkgs";
