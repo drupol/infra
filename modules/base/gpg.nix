@@ -1,9 +1,23 @@
-{ den, ... }:
+{ den, inputs, ... }:
 {
+  flake-file.inputs = {
+    nixpkgs-master.url = "github:NixOS/nixpkgs/master";
+  };
+
   den.aspects.base = {
     homeManager =
       { config, pkgs, ... }:
       {
+        nixpkgs = {
+          overlays = [
+            (final: _prev: {
+              master = import inputs.nixpkgs-master {
+                inherit (final) config system;
+              };
+            })
+          ];
+        };
+
         programs = {
           gpg = {
             enable = true;
