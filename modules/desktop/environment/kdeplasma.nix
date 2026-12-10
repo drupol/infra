@@ -275,6 +275,10 @@
                   config = {
                     channelVersion = "nixos-unstable";
                     expanding = false;
+                    hideDeprecatedChannels = true;
+                    hideEndOfLifeChannels = true;
+                    notifyOnChannelUpdate = true;
+                    updateInterval = 15;
                   };
 
                   name = "org.kde.plasma.nixos.channelstatus";
