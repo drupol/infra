@@ -248,13 +248,16 @@
           };
 
           show_edit_predictions = true;
+
           smooth_cursor = {
-            enabled = true;
             duration = 150;
+            enabled = true;
           };
+
           sticky_scroll = {
             enabled = true;
           };
+
           tab_size = 2;
 
           tabs = {
