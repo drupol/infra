@@ -22,14 +22,8 @@
           caddy = {
             enable = true;
 
-            virtualHosts."http://".extraConfig = ''
-              redir /noise-station /noise-station/
-              handle /noise-station/* {
-                reverse_proxy 127.0.0.1:3000
-              }
-              handle {
-                respond 404
-              }
+            virtualHosts."crelan.not-a-number.io".extraConfig = ''
+              reverse_proxy 127.0.0.1:3000
             '';
           };
 
@@ -41,7 +35,7 @@
             ];
 
             enable = true;
-            openFirewall = false;
+            openFirewall = true;
 
             provision = {
               dashboards.settings = {
@@ -95,10 +89,7 @@
                 enable = "publicDashboards, panelTimeSettings, timeComparison, timeSeriesTable";
               };
 
-              rendering = {
-                callback_url = lib.mkForce "http://127.0.0.1:3000/noise-station/";
-                renderer_token = builtins.hashString "sha256" "11111111111111111111";
-              };
+              rendering.renderer_token = builtins.hashString "sha256" "11111111111111111111";
 
               security = {
                 secret_key = "11111111111111111111";
@@ -107,10 +98,9 @@
               server = {
                 domain = "crelan.not-a-number.io";
                 enable_gzip = true;
-                http_addr = "127.0.0.1";
+                http_addr = "0.0.0.0";
                 http_port = 3000;
-                root_url = "%(protocol)s://%(domain)s/noise-station/";
-                serve_from_sub_path = true;
+                root_url = "%(protocol)s://%(domain)s/";
               };
             };
           };
