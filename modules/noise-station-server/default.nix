@@ -96,7 +96,7 @@
               };
 
               rendering = {
-                callback_url = lib.mkForce "http://127.0.0.1:3000/a/";
+                callback_url = lib.mkForce "http://127.0.0.1:3000/noise-station/";
                 renderer_token = builtins.hashString "sha256" "11111111111111111111";
               };
 
@@ -105,11 +105,11 @@
               };
 
               server = {
-                domain = "78d2074a4db5.sn.mynetname.net";
+                domain = "crelan.not-a-number.io";
                 enable_gzip = true;
                 http_addr = "127.0.0.1";
                 http_port = 3000;
-                root_url = "%(protocol)s://%(domain)s/a/";
+                root_url = "%(protocol)s://%(domain)s/noise-station/";
                 serve_from_sub_path = true;
               };
             };

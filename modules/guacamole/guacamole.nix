@@ -15,12 +15,12 @@
           enable = true;
 
           virtualHosts."http://".extraConfig = ''
-            @guacamole_vpn {
+            @guacamole_internal {
               path /guacamole /guacamole/*
-              remote_ip 100.89.0.0/16
+              remote_ip 192.168.2.0/24
             }
 
-            handle @guacamole_vpn {
+            handle @guacamole_internal {
               redir /guacamole /guacamole/
               reverse_proxy 127.0.0.1:8080 {
                 flush_interval -1
