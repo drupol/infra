@@ -1,6 +1,5 @@
 {
   lib,
-  inputs,
   ...
 }:
 {
@@ -8,13 +7,7 @@
     nixos =
       { pkgs, ... }:
       {
-        nixpkgs = {
-          overlays = [
-            inputs.self.overlays.default
-          ];
-        };
-
-        environment.systemPackages = [ pkgs.local.temper ];
+        environment.systemPackages = [ pkgs.temper-usb ];
 
         services = {
           telegraf =
@@ -29,7 +22,7 @@
                   ];
 
                   text = ''
-                    ${lib.getExe pkgs.local.temper} --json --force 3553:a001 | jq '.[0]'
+                    ${lib.getExe pkgs.temper-usb} --json --force 3553:a001 | jq '.[0]'
                   '';
                 }
               );
