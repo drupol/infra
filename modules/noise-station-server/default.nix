@@ -13,10 +13,26 @@
             # InfluxDB
             8086
             8081 # Image Renderer
+            80
+            443
           ];
         };
 
         services = {
+          caddy = {
+            enable = true;
+
+            virtualHosts."http://".extraConfig = ''
+              redir /a /a/
+              handle /a/* {
+                reverse_proxy 127.0.0.1:3000
+              }
+              handle {
+                respond 404
+              }
+            '';
+          };
+
           grafana = {
             declarativePlugins = [
               pkgs.grafanaPlugins.mesak-imagesave-panel
@@ -25,7 +41,7 @@
             ];
 
             enable = true;
-            openFirewall = true;
+            openFirewall = false;
 
             provision = {
               dashboards.settings = {
@@ -79,7 +95,10 @@
                 enable = "publicDashboards, panelTimeSettings, timeComparison, timeSeriesTable";
               };
 
-              rendering.renderer_token = builtins.hashString "sha256" "11111111111111111111";
+              rendering = {
+                callback_url = lib.mkForce "http://127.0.0.1:3000/a/";
+                renderer_token = builtins.hashString "sha256" "11111111111111111111";
+              };
 
               security = {
                 secret_key = "11111111111111111111";
@@ -88,8 +107,10 @@
               server = {
                 domain = "78d2074a4db5.sn.mynetname.net";
                 enable_gzip = true;
-                http_addr = "0.0.0.0";
+                http_addr = "127.0.0.1";
                 http_port = 3000;
+                root_url = "%(protocol)s://%(domain)s/a/";
+                serve_from_sub_path = true;
               };
             };
           };

@@ -15,11 +15,15 @@
           enable = true;
 
           virtualHosts."http://".extraConfig = ''
-            handle_path /* {
+            redir /b /b/
+            handle_path /b/* {
               rewrite * /guacamole{path}
               reverse_proxy 127.0.0.1:8080 {
-                 flush_interval -1
+                flush_interval -1
               }
+            }
+            handle {
+              respond 404
             }
           '';
         };
