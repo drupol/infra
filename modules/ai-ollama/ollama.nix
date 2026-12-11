@@ -4,11 +4,13 @@
       services = {
         ollama = {
           enable = true;
-          host = "0.0.0.0";
-          openFirewall = true;
+
           environmentVariables = {
             OLLAMA_CONTEXT_LENGTH = "32768";
           };
+
+          host = "0.0.0.0";
+          openFirewall = true;
         };
       };
     };

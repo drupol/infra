@@ -23,8 +23,8 @@
             enable = true;
 
             virtualHosts."http://".extraConfig = ''
-              redir /noise-station-server /noise-station-server/
-              handle /noise-station-server/* {
+              redir /noise-station /noise-station/
+              handle /noise-station/* {
                 reverse_proxy 127.0.0.1:3000
               }
               handle {

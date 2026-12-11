@@ -15,13 +15,18 @@
           enable = true;
 
           virtualHosts."http://".extraConfig = ''
-            redir /guacamole /guacamole/
-            handle_path /guacamole/* {
-              rewrite * /guacamole{path}
+            @guacamole_vpn {
+              path /guacamole /guacamole/*
+              remote_ip 100.89.0.0/16
+            }
+
+            handle @guacamole_vpn {
+              redir /guacamole /guacamole/
               reverse_proxy 127.0.0.1:8080 {
                 flush_interval -1
               }
             }
+
             handle {
               respond 404
             }
