@@ -17,7 +17,7 @@
                   name = "temper-script";
 
                   runtimeInputs = [
-                    pkgs.local.temper
+                    pkgs.temper-usb
                     pkgs.jq
                   ];
 
