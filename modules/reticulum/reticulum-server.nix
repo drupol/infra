@@ -13,25 +13,14 @@
     ];
 
     homeManager =
-      { pkgs, system, ... }:
+      { pkgs, ... }:
       let
-        lxmf = pkgs.master.python3Packages.lxmf.override {
+        lxmf = pkgs.python3Packages.lxmf.override {
           propagateRns = true;
         };
       in
       {
-        nixpkgs = {
-          overlays = [
-            (final: _prev: {
-              master = import inputs.nixpkgs-master {
-                inherit (final) config;
-                inherit system;
-              };
-            })
-          ];
-        };
-
-        home.packages = with pkgs.master; [
+        home.packages = with pkgs; [
           lxmf
           rns
         ];
@@ -39,9 +28,7 @@
 
     nixos =
       {
-        config,
         pkgs,
-        system,
         ...
       }:
       {
@@ -50,17 +37,6 @@
           ./_rnsh-service.nix
           ./_nomadnet-service.nix
         ];
-
-        nixpkgs = {
-          overlays = [
-            (final: _prev: {
-              master = import inputs.nixpkgs-master {
-                inherit (final) config;
-                inherit system;
-              };
-            })
-          ];
-        };
 
         networking.firewall = {
           allowedTCPPorts = [
@@ -101,7 +77,7 @@
           lxmd = {
             enable = true;
 
-            package = pkgs.master.python3Packages.lxmf.override {
+            package = pkgs.python3Packages.lxmf.override {
               propagateRns = true;
             };
 
@@ -196,7 +172,7 @@
             enableUdevRules = true;
             extraGroups = [ "dialout" ];
             openMulticastPorts = true;
-            package = pkgs.master.rns;
+            package = pkgs.rns;
 
             settings = {
               interfaces = {

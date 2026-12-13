@@ -1,27 +1,13 @@
-{ den, inputs, ... }:
+{ den, ... }:
 {
-  flake-file.inputs = {
-    nixpkgs-master.url = "github:NixOS/nixpkgs/master";
-  };
-
   den.aspects.base = {
     homeManager =
       { config, pkgs, ... }:
       {
-        nixpkgs = {
-          overlays = [
-            (final: _prev: {
-              master = import inputs.nixpkgs-master {
-                inherit (final) config system;
-              };
-            })
-          ];
-        };
-
         programs = {
           gpg = {
             enable = true;
-            package = pkgs.master.gnupg_25_experimental;
+            package = pkgs.gnupg_25_experimental;
 
             settings = {
               default-key = den.aspects.${config.home.username}.meta.key;

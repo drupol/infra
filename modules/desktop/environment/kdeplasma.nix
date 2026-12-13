@@ -1,8 +1,6 @@
 { inputs, ... }:
 {
   flake-file.inputs = {
-    nixpkgs-master.url = "github:NixOS/nixpkgs/master";
-
     plasma-manager = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:nix-community/plasma-manager";
@@ -391,18 +389,8 @@
       };
 
     nixos = { pkgs, ... }: {
-      nixpkgs = {
-        overlays = [
-          (final: _prev: {
-            master = import inputs.nixpkgs-master {
-              inherit (final) config system;
-            };
-          })
-        ];
-      };
-
       environment.systemPackages = [
-        pkgs.master.nixos-channelstatus
+        pkgs.nixos-channelstatus
       ];
     };
   };

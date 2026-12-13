@@ -1,6 +1,5 @@
 {
   den,
-  inputs,
   ...
 }:
 {
@@ -15,25 +14,14 @@
     ];
 
     homeManager =
-      { pkgs, system, ... }:
+      { pkgs, ... }:
       let
-        lxmf = pkgs.master.python3Packages.lxmf.override {
+        lxmf = pkgs.python3Packages.lxmf.override {
           propagateRns = true;
         };
       in
       {
-        nixpkgs = {
-          overlays = [
-            (final: _prev: {
-              master = import inputs.nixpkgs-master {
-                inherit (final) config;
-                inherit system;
-              };
-            })
-          ];
-        };
-
-        home.packages = with pkgs.master; [
+        home.packages = with pkgs; [
           lxmf
           nomadnet
           rns
