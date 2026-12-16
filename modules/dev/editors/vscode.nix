@@ -34,7 +34,6 @@
               cuelangorg.vscode-cue
               donjayamanne.githistory
               editorconfig.editorconfig
-              github.copilot-chat
               github.github-vscode-theme
               github.vscode-pull-request-github
               golang.go
