@@ -19,6 +19,7 @@
           pkgs.local.chromium-meet
           pkgs.local.chromium-protonmail
           pkgs.local.chromium-umons-teams
+          pkgs.rusty-teams
           pkgs.signal-desktop
         ];
       };
