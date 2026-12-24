@@ -75,7 +75,7 @@
           #   };
           # };
           lxmd = {
-            enable = true;
+            enable = false;
 
             package = pkgs.python3Packages.lxmf.override {
               propagateRns = true;
@@ -168,7 +168,7 @@
           };
 
           rnsd = {
-            enable = true;
+            enable = false;
             enableUdevRules = true;
             extraGroups = [ "dialout" ];
             openMulticastPorts = true;
